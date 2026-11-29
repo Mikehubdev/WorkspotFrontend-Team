@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkSpot — Listing Status</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* Mobile Screen Container (390px x 844px standard viewport) */
+    .mobile-screen {
+      width: 100%;
+      max-width: 390px;
+      min-height: 100vh;
+      background-color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background-color: #ffffff;
+      padding: 18px 20px;
+      border-bottom: 1px solid #edf0f4;
+    }
+
+    .brand-logo {
+      color: #0056b3;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      text-decoration: none;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1e242b;
+      margin-bottom: 4px;
+      letter-spacing: -0.4px;
+    }
+
+    /* Status Cards */
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #eaedf2;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .workspace-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1e242b;
+    }
+
+    /* Badges */
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+
+    .badge-rejected {
+      background-color: #fce8e6;
+      color: #b93829;
+    }
+
+    .badge-pending {
+      background-color: #fef0c7;
+      color: #935b10;
+    }
+
+    /* Reviewer Feedback Box */
+    .feedback-box {
+      background-color: #fdf2f2;
+      border: 1px solid #b94a3e;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .feedback-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e242b;
+      margin-bottom: 6px;
+    }
+
+    .feedback-text {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #4b5563;
+    }
+
+    /* Primary Button */
+    .btn-primary {
+      width: 100%;
+      background-color: #0056b3;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #004494;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* Pending Info Card */
+    .pending-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+    }
+
+    .pending-text {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    /* Bottom Tab Bar */
+    .tab-bar {
+      background-color: #ffffff;
+      border-top: 1px solid #edf0f4;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 14px 10px 22px;
+    }
+
+    .tab-item {
+      background: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 500;
+      color: #7c8594;
+      cursor: pointer;
+      padding: 4px 8px;
+      transition: color 0.2s ease;
+    }
+
+    .tab-item.active {
+      color: #0056b3;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mobile-screen">
+    <div>
+      <!-- Top Header -->
+      <header class="top-bar">
+        <a href="#" class="brand-logo">WorkSpot</a>
+      </header>
+
+      <!-- Main Screen Body -->
+      <main class="main-content">
+        <h1 class="page-title">Listing status</h1>
+
+        <!-- Rejected Listing Card -->
+        <section class="card" id="listing-card">
+          <div class="card-header">
+            <span class="workspace-name">Yaba Tech Hub</span>
+            <span class="badge badge-rejected" id="status-badge">Rejected</span>
+          </div>
+
+          <div class="feedback-box" id="feedback-box">
+            <h2 class="feedback-title">Reason from reviewer</h2>
+            <p class="feedback-text">
+              Add at least three clear photos of the seating area and confirm the address.
+            </p>
+          </div>
+
+          <button type="button" class="btn-primary" id="resubmit-btn">
+            Edit and resubmit
+          </button>
+        </section>
+
+        <!-- Pending State Reference Card -->
+        <section class="card pending-card">
+          <span class="pending-text">If pending, your listing awaits review.</span>
+          <span class="badge badge-pending">Pending</span>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="tab-bar" aria-label="Bottom Navigation">
+      <button type="button" class="tab-item" data-tab="Home">Home</button>
+      <button type="button" class="tab-item" data-tab="Workspace">Workspace</button>
+      <button type="button" class="tab-item" data-tab="Status">Status</button>
+      <button type="button" class="tab-item active" data-tab="Listing">Listing</button>
+    </nav>
+  </div>
+
+  <script>
+    // Handle "Edit and resubmit" button click
+    const resubmitBtn = document.getElementById("resubmit-btn");
+    const statusBadge = document.getElementById("status-badge");
+    const feedbackBox = document.getElementById("feedback-box");
+
+    resubmitBtn.addEventListener("click", () => {
+      // Simulate submitting edits and switching status to Pending
+      statusBadge.textContent = "Pending";
+      statusBadge.classList.remove("badge-rejected");
+      statusBadge.classList.add("badge-pending");
+
+      feedbackBox.style.display = "none";
+      resubmitBtn.textContent = "Awaiting review...";
+      resubmitBtn.disabled = true;
+      resubmitBtn.style.opacity = "0.7";
+      resubmitBtn.style.cursor = "default";
+    });
+
+    // Handle Bottom Tab Bar navigation active states
+    const tabItems = document.querySelectorAll(".tab-item");
+
+    tabItems.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabItems.forEach((item) => item.classList.remove("active"));
+        tab.classList.add("active");
+      });
+    });
+  </script>
+
+</body>
+</html>
