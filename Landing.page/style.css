@@ -1,0 +1,163 @@
+*{
+    box-sizing: border-box;
+    padding:0%;
+    margin: 0%; 
+}
+
+body{
+    color:#1f2937 ;
+    background-color: #ffffff;
+    line-height: 1.5;
+}
+
+.contianer{
+    max-width: 480px;
+    padding: 20px 16px;
+    color: #f6f7f4;
+    display: flex;
+    flex-wrap: wrap;
+    
+}
+.nav-bar{
+    border: 1px solid #E3E7E2;
+    border-bottom: 2px solid #E3E7E2;
+    background-color: #ffffff;
+    max-width: 390px;
+    padding-left: 15px;
+    margin-left: 500px;
+    width: 390px;
+     
+}
+
+.nav-bar a{
+    color: #005DBD;
+    font-family: Inter;
+    font-weight: 700;
+    font-size: 20px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.header{
+    background-color: #f6f7f4 ;
+    max-width: 390px;
+    margin-left: 500px;
+    flex-basis: 200px;
+    width: 390px;
+    height: 1080px;
+}
+
+h1{
+    color: #005DBD;
+    font-family: inter;
+    font-weight: bold;
+    padding-top: 35px;
+    padding-left: 10px;
+}
+
+.header p{
+    font-style: Regular;
+    font-family: Inter;
+    font-weight: 400;
+    size: 16px;
+    margin: 20px;
+    color: #13201C;
+}
+
+.Get-started{
+    border: #005DBD ;
+    border-radius: 20px;
+    background-color: #005DBD;
+    color: #f6f7f4;
+    cursor: pointer;
+    width: 370px;
+    height: 46px;
+    margin: 7px;
+}
+
+.Get-started a{
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.space-image{
+    margin-top: 7px;
+    margin: 7px;
+
+}
+
+.badges{
+    display: flex;
+    gap: 29px;
+    margin-top: 9px;
+    margin-left: 25px;
+    
+}
+
+.badge-fast{
+    border: 1px solid   ;
+    border-radius: 90px;
+    padding: 5px 25px;
+    background-color: #005DBD;
+    font-family: inter;
+    font-weight: 400;
+    color: #F8FAF9;
+}
+.badge-easy{
+    border: 1px solid  ;
+    border-radius: 90px;
+    padding: 5px 25px;
+    background-color: #00C8B3;
+    font-family: inter;
+    font-weight: 400;
+    color: #F8FAF9;
+}
+.badge-reliable{
+    border: 1px solid  ;
+    border-radius: 90px;
+    padding: 5px 25px;
+    background-color: #22A068;
+    font-family: inter;
+    font-weight: 400;
+    color: #F8FAF9;
+}
+
+.get-started{
+    margin-top: 50px;
+    margin-bottom: 20px;
+    margin-left: 10px;
+}
+.get-started h2{
+    color: #005DBD;
+    font-family: inter;
+    font-weight: 700;
+    font-size: 30px;
+    
+}
+.get-started p{
+    font-family: inter;
+    font-weight: 400;
+    font-size: 14px;
+    color: #13201C;
+}
+
+.work{
+    padding-bottom: 5px;
+}
+
+.work p{
+    font-family: inter;
+    font-size: 16px;
+    font-weight: 700;
+    color: #005DBD;
+    margin-left: 35px;
+    
+}
+
+/* 
+@media screen {
+  
+.header {
+    min-width: 600px;  
+}
+} */
