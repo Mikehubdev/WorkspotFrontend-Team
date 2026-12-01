@@ -47,7 +47,7 @@ body{
     height: 1198px;
 }
 
-h1{
+.header-find{
     color: #005DBD;
     font-family: inter;
     font-weight: bold;
@@ -154,10 +154,3 @@ h1{
     
 }
 
-/* 
-@media screen {
-  
-.header {
-    min-width: 600px;  
-}
-} */
