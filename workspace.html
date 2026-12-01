@@ -1,444 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>M02 Manage Workspace · Mobile — WorkSpot</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <style>
-    :root {
-      --blue-primary: #0057B8;
-      --blue-hover: #004494;
-      --blue-ring: rgba(0, 87, 184, 0.16);
-
-      --canvas-bg: #ECECEC;
-      --screen-bg: #FAFAFA;
-      --surface-bg: #FFFFFF;
-
-      --text-dark: #1E1E1E;
-      --text-body: #4A4A4A;
-      --text-muted: #8E8E93;
-      --text-caption: #B8B8BC;
-
-      --border-pill: #D6D6D8;
-      --border-divider: #EFEFF1;
-
-      --radius-pill: 9999px;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html,
-    body {
-      height: 100%;
-      font-family: var(--font-sans);
-      background-color: var(--canvas-bg);
-      color: var(--text-dark);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .canvas-wrapper {
-      min-height: 100%;
-      padding: 28px 16px 40px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .frame-caption {
-      width: 100%;
-      max-width: 390px;
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--text-caption);
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
-    }
-
-    /* Mobile Screen Container */
-    .mobile-screen {
-      width: 100%;
-      max-width: 390px;
-      min-height: 760px;
-      background-color: var(--screen-bg);
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
-    }
-
-    /* Header */
-    .top-bar {
-      background-color: var(--surface-bg);
-      padding: 18px 20px;
-      border-bottom: 1px solid var(--border-divider);
-    }
-
-    .brand-logo {
-      display: inline-block;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--blue-primary);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-    }
-
-    /* Main Content */
-    .screen-body {
-      flex: 1;
-      padding: 26px 20px 24px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .screen-title {
-      font-size: 23px;
-      font-weight: 700;
-      color: var(--text-dark);
-      letter-spacing: -0.025em;
-      margin-bottom: 22px;
-    }
-
-    /* Form */
-    .workspace-form {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .field label,
-    .field-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-dark);
-    }
-
-    .field input[type='text'] {
-      width: 100%;
-      height: 48px;
-      padding: 0 18px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--text-body);
-      background-color: transparent;
-      border: 1px solid var(--border-pill);
-      border-radius: var(--radius-pill);
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-    }
-
-    .field input[type='text']:focus {
-      border-color: var(--blue-primary);
-      background-color: var(--surface-bg);
-      box-shadow: 0 0 0 3px var(--blue-ring);
-    }
-
-    /* Facility Chips */
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 2px;
-    }
-
-    .chip {
-      height: 36px;
-      padding: 0 16px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-body);
-      background-color: var(--surface-bg);
-      border: 1px solid var(--border-pill);
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .chip:hover {
-      border-color: var(--blue-primary);
-    }
-
-    .chip.is-selected {
-      background-color: var(--blue-primary);
-      border-color: var(--blue-primary);
-      color: #FFFFFF;
-    }
-
-    /* Primary CTA */
-    .btn-save {
-      width: 100%;
-      height: 48px;
-      margin-top: 8px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      color: #FFFFFF;
-      background-color: var(--blue-primary);
-      border: none;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.08s ease;
-    }
-
-    .btn-save:hover {
-      background-color: var(--blue-hover);
-    }
-
-    .btn-save:active {
-      transform: scale(0.99);
-    }
-
-    /* Feedback Banner */
-    .status-banner {
-      margin-top: 14px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--blue-primary);
-      background-color: rgba(0, 87, 184, 0.08);
-      opacity: 0;
-      transform: translateY(4px);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .status-banner.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      background-color: var(--surface-bg);
-      border-top: 1px solid var(--border-divider);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 18px 8px 22px;
-      margin-top: auto;
-    }
-
-    .nav-tab {
-      background: none;
-      border: none;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 4px 2px;
-      transition: color 0.15s ease;
-    }
-
-    .nav-tab:hover {
-      color: var(--text-dark);
-    }
-
-    .nav-tab.is-active {
-      color: var(--blue-primary);
-      font-weight: 600;
-    }
-
-    /* Full-bleed on small mobile screens */
-    @media (max-width: 420px) {
-      .canvas-wrapper {
-        padding: 0;
-        justify-content: flex-start;
-      }
-
-      .frame-caption {
-        display: none;
-      }
-
-      .mobile-screen {
-        max-width: 100%;
-        min-height: 100vh;
-        box-shadow: none;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style 2.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="canvas-wrapper">
-    <!-- Frame label above the mobile screen -->
-    <div class="frame-caption">M02 Manage Workspace · Mobile</div>
-
-    <div class="mobile-screen" role="application" aria-label="WorkSpot Manage Workspace">
-      <!-- Top Brand Bar -->
-      <header class="top-bar">
-        <a href="#workspace" class="brand-logo">WorkSpot</a>
-      </header>
-
-      <!-- Main Form Body -->
-      <main class="screen-body">
-        <h1 class="screen-title">Manage workspace</h1>
-
-        <form id="manageWorkspaceForm" class="workspace-form" novalidate>
-          <div class="field">
-            <label for="nameInput">Name</label>
-            <input
-              id="nameInput"
-              name="name"
-              type="text"
-              value="Yaba Tech Hub"
-              autocomplete="organization"
-            />
-          </div>
-
-          <div class="field">
-            <label for="locationInput">Location</label>
-            <input
-              id="locationInput"
-              name="location"
-              type="text"
-              value="12 Herbert Macaulay Way"
-              autocomplete="street-address"
-            />
-          </div>
-
-          <div class="field">
-            <label for="priceInput">Price per day (₦)</label>
-            <input
-              id="priceInput"
-              name="pricePerDay"
-              type="text"
-              inputmode="numeric"
-              value="4,500"
-            />
-          </div>
-
-          <div class="field">
-            <span class="field-label" id="facilitiesLabel">Facilities</span>
-            <div class="chips" role="group" aria-labelledby="facilitiesLabel">
-              <button
-                type="button"
-                class="chip is-selected"
-                data-facility="Air con"
-                aria-pressed="true"
-              >
-                Air con
-              </button>
-              <button
-                type="button"
-                class="chip is-selected"
-                data-facility="Backup power"
-                aria-pressed="true"
-              >
-                Backup power
-              </button>
-              <button
-                type="button"
-                class="chip"
-                data-facility="Parking"
-                aria-pressed="false"
-              >
-                Parking
-              </button>
+    <main class="container">
+         <nav>
+         <div class="nav-bar">
+            <a href="/index.html">WorkSpot</a>
+         </div>
+        </nav>
+        <header class="header">
+            <div class="work">
+                <h3>Worspace</h3>
             </div>
-          </div>
+           <div class="search">
+             <input type="search" placeholder="Search for workspace">
+           </div>
 
-          <button type="submit" class="btn-save" id="saveBtn">Save changes</button>
-        </form>
+        <section class="workspace-badge">
+            <a href="" class="badge-all"><button>All</button></a>
+            <a href="" class="badge-pending"><button>Pending</button></a>
+            <a href="" class="badge-pending"><button>Approved</button></a>
+            <a href="" class="badge-pending"><button>Rejected</button></a>
+        </section>
+        <section class="worksapce-status">
+            <div class="status-1">
+                <div>
+                    <h3>Yaba Tech Hub</h3>
+                    <p>Yaba</p>
+                </div>
+                <div class="status">
+                    <span class="status-text-1">Approved</span>
+                </div>
+            </div>
 
-        <div id="statusMessage" class="status-banner" role="status" aria-live="polite"></div>
-      </main>
+            <div class="status-2">
+               <div class="attribute">
+                  <div class="attribute-content">
+                     <h3>Ajah Work Nook</h3>
+                     <p>Ajah</p>
+                  </div>
+                  <div class="status-text-2">
+                     <span>Pending</span>
+                  </div>
+               </div>
+                <div class="review-button">
+                    <a href="workspace.html"><button class="review-btn">Review</button></a>
+                </div>
+            </div>
 
-      <!-- Bottom Navigation -->
-      <nav class="bottom-nav" aria-label="Bottom Navigation">
-        <button type="button" class="nav-tab" data-tab="Home">Home</button>
-        <button type="button" class="nav-tab is-active" data-tab="Workspace" aria-current="page">
-          Workspace
-        </button>
-        <button type="button" class="nav-tab" data-tab="Status">Status</button>
-        <button type="button" class="nav-tab" data-tab="Listing">Listing</button>
-      </nav>
-    </div>
-  </div>
+            <div class="status-1">
+                <div>
+                    <h3>Mushin Hub</h3>
+                    <p>Mushin</p>
+                </div>
+                <div class="status-text-3">
+                    <span>Rejected</span>
+                </div>
+            </div>
+        </section>
+        </header>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const form = document.getElementById('manageWorkspaceForm');
-      const nameInput = document.getElementById('nameInput');
-      const locationInput = document.getElementById('locationInput');
-      const priceInput = document.getElementById('priceInput');
-      const chips = document.querySelectorAll('.chip');
-      const navTabs = document.querySelectorAll('.nav-tab');
-      const statusBanner = document.getElementById('statusMessage');
-
-      let bannerTimeout;
-
-      // Toggle selected state on facility chips
-      chips.forEach((chip) => {
-        chip.addEventListener('click', () => {
-          const selected = chip.classList.toggle('is-selected');
-          chip.setAttribute('aria-pressed', String(selected));
-        });
-      });
-
-      // Format Naira price input with thousands commas
-      priceInput.addEventListener('input', (event) => {
-        const digitsOnly = event.target.value.replace(/\D/g, '');
-        event.target.value = digitsOnly ? Number(digitsOnly).toLocaleString('en-US') : '';
-      });
-
-      // Handle form submission
-      form.addEventListener('submit', (event) => {
-        event.preventDefault();
-
-        const selectedFacilities = Array.from(document.querySelectorAll('.chip.is-selected')).map(
-          (chip) => chip.dataset.facility
-        );
-
-        const workspaceData = {
-          name: nameInput.value.trim(),
-          location: locationInput.value.trim(),
-          pricePerDayNaira: Number(priceInput.value.replace(/,/g, '')) || 0,
-          facilities: selectedFacilities
-        };
-
-        console.log('Workspace changes saved:', workspaceData);
-
-        statusBanner.textContent = `Saved "${workspaceData.name}" (₦${workspaceData.pricePerDayNaira.toLocaleString('en-US')}/day)`;
-        statusBanner.classList.add('is-visible');
-
-        clearTimeout(bannerTimeout);
-        bannerTimeout = setTimeout(() => {
-          statusBanner.classList.remove('is-visible');
-        }, 3000);
-      });
-
-      // Handle bottom tab selection
-      navTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          navTabs.forEach((item) => {
-            item.classList.remove('is-active');
-            item.removeAttribute('aria-current');
-          });
-          tab.classList.add('is-active');
-          tab.setAttribute('aria-current', 'page');
-        });
-      });
-    });
-  </script>
+        <footer class="footer">
+            <li class="list">
+                <a href=""><ul>Home</ul></a>
+                <a href=""><ul>Spaces</ul></a>
+                <a href=""><ul>Users</ul></a>
+            </li>
+        </footer>
+    </main>
+    
 </body>
 </html>
