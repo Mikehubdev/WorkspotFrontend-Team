@@ -2,7 +2,10 @@
 Find a place a place that works for you.
 
 #About
-Workspot is a web application that helps freelancers, students, managers, and remote workers discover comfortable and reliable workspaces near them
+Workspot is a web application that helps
+. freelancers. 
+. students
+. managers and remote workers discover comfortable and reliable workspaces near them
 
 #key features
 . Workspace Discovery.
