@@ -4,191 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WorkSpot — Listing Status</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #e5e7eb;
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-    }
-
-    /* Mobile Screen Container (390px x 844px standard viewport) */
-    .mobile-screen {
-      width: 100%;
-      max-width: 390px;
-      min-height: 100vh;
-      background-color: #f8fafc;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
-    }
-
-    /* Top Bar */
-    .top-bar {
-      background-color: #ffffff;
-      padding: 18px 20px;
-      border-bottom: 1px solid #edf0f4;
-    }
-
-    .brand-logo {
-      color: #0056b3;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      text-decoration: none;
-    }
-
-    /* Main Content Area */
-    .main-content {
-      flex: 1;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .page-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: #1e242b;
-      margin-bottom: 4px;
-      letter-spacing: -0.4px;
-    }
-
-    /* Status Cards */
-    .card {
-      background-color: #ffffff;
-      border: 1px solid #eaedf2;
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .workspace-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: #1e242b;
-    }
-
-    /* Badges */
-    .badge {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 999px;
-      line-height: 1.2;
-    }
-
-    .badge-rejected {
-      background-color: #fce8e6;
-      color: #b93829;
-    }
-
-    .badge-pending {
-      background-color: #fef0c7;
-      color: #935b10;
-    }
-
-    /* Reviewer Feedback Box */
-    .feedback-box {
-      background-color: #fdf2f2;
-      border: 1px solid #b94a3e;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-
-    .feedback-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #1e242b;
-      margin-bottom: 6px;
-    }
-
-    .feedback-text {
-      font-size: 13px;
-      line-height: 1.45;
-      color: #4b5563;
-    }
-
-    /* Primary Button */
-    .btn-primary {
-      width: 100%;
-      background-color: #0056b3;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 13px 16px;
-      border: none;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.1s ease;
-    }
-
-    .btn-primary:hover {
-      background-color: #004494;
-    }
-
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
-
-    /* Pending Info Card */
-    .pending-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 18px;
-    }
-
-    .pending-text {
-      font-size: 13px;
-      color: #6b7280;
-    }
-
-    /* Bottom Tab Bar */
-    .tab-bar {
-      background-color: #ffffff;
-      border-top: 1px solid #edf0f4;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 14px 10px 22px;
-    }
-
-    .tab-item {
-      background: none;
-      border: none;
-      font-size: 12px;
-      font-weight: 500;
-      color: #7c8594;
-      cursor: pointer;
-      padding: 4px 8px;
-      transition: color 0.2s ease;
-    }
-
-    .tab-item.active {
-      color: #0056b3;
-      font-weight: 700;
-    }
-  </style>
+   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+  
+<body class="list-body">
 
   <div class="mobile-screen">
     <div>
@@ -237,7 +56,7 @@
     </nav>
   </div>
 
-  <script>
+  <!-- <script>
     // Handle "Edit and resubmit" button click
     const resubmitBtn = document.getElementById("resubmit-btn");
     const statusBadge = document.getElementById("status-badge");
@@ -265,7 +84,7 @@
         tab.classList.add("active");
       });
     });
-  </script>
+  </script> -->
 
 </body>
 </html>

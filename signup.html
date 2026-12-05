@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WorkSpot</title>
-    <link rel="stylesheet" href="stylelab.css">
+    <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<script src="java/script.js defer"></script>
 </head>
 
 <body>
-
     <div class="signup-page">
 
         <header>
@@ -23,7 +23,7 @@
 
             <h2>Create your Account</h2>
 
-            <form>
+            <form class="signupForm">
 
                 <div class="form-group">
                     <label for="fname">Full name</label>
@@ -32,7 +32,7 @@
 
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" placeholder="you@email.com">
+                    <input type="email" id="email" placeholder="you@email.com" >
                 </div>
 
                 <div class="form-group">
@@ -41,8 +41,8 @@
                 </div>
 
                 <div class="account-options">
-                    <button type="button" class="option">Worker</button>
-                    <button type="button" class="option">Space manager</button>
+                    <button type="button" class="option" name="role" value="worker">Worker</button>
+                    <button type="button" class="option" name="role" value="manager">Space manager</button>
                 </div>
 
                 <button type="submit" class="submit-btn">Create account</button>
