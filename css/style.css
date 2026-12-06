@@ -178,7 +178,12 @@ input::placeholder{
     border-radius: 20px;
     border: none;
     width: 100%;
+    text-align: center;
     
+}
+.D-workspace a{
+  color: #ffffff;
+  text-decoration: none;
 }
 .f-paragragh{
     color: #13201C;
@@ -967,6 +972,11 @@ header {
     color: #005DBD;
 }
 
+/* location.html */
+.local-flex{
+display: flex;
+gap: 10px;
+}
 
 
 

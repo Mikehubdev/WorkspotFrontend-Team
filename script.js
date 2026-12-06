@@ -1,4 +1,3 @@
-alert("javacript is connected");
 
 const signupForm =
 document.querySelector(".signupForm");
