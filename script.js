@@ -27,6 +27,9 @@ if (signupForm) {
     if (selectedRole === "manager") {
         window.location.href ="managerhome.html";
     }
+    if (selectedRole === "admin") {
+        window.location.href ="homeadmin.html";
+    }
  
 });
 }
