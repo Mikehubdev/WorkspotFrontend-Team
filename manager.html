@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkSpot — API-Connected Manager & User App</title>
+  <style>
+    :root {
+      --primary-blue: #0056b8;
+      --primary-blue-hover: #004494;
+      --bg-page: #eef1f5;
+      --bg-app: #f8f9fa;
+      --bg-card: #ffffff;
+      --text-main: #1a1d20;
+      --text-muted: #6c757d;
+      --border-light: #dee2e6;
+      --success-bg: #e1f3ea;
+      --success-text: #1e4635;
+      --error-bg: #fde8e8;
+      --error-text: #9b1c1c;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-family);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      color: var(--text-main);
+    }
+
+    /* Mobile Frame Container */
+    .phone-frame {
+      width: 100%;
+      max-width: 390px;
+      height: 820px;
+      background-color: var(--bg-app);
+      border-radius: 32px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border: 1px solid #d1d5db;
+    }
+
+    /* Top Brand Bar */
+    .top-bar {
+      background-color: var(--bg-card);
+      padding: 16px 20px;
+      border-bottom: 1px solid #eceef0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      color: var(--primary-blue);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .api-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #eef5ff;
+      color: var(--primary-blue);
+    }
+
+    /* Main Scrollable Screen Area */
+    .screen {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 20px;
+      flex-direction: column;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: -0.4px;
+    }
+
+    /* Dashboard Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background-color: var(--bg-card);
+      border: 1px solid #e6e8eb;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Hub Action Card */
+    .hub-card {
+      background-color: var(--bg-card);
+      border: 1px solid #e6e8eb;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .hub-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hub-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      border: none;
+      display: block;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-blue-hover);
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--primary-blue);
+      border: 1px solid var(--primary-blue);
+      margin-top: 12px;
+    }
+
+    .btn-outline:hover {
+      background-color: #f0f6ff;
+    }
+
+    /* Form Controls & Pills */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 9px;
+      color: var(--text-main);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border-light);
+      background-color: #ffffff;
+      color: #495057;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill.selected {
+      background-color: var(--primary-blue);
+      color: #ffffff;
+      border-color: var(--primary-blue);
+    }
+
+    .pill.readonly {
+      cursor: default;
+    }
+
+    /* Seat Stepper */
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stepper-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--primary-blue);
+      background-color: #ffffff;
+      color: var(--primary-blue);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .seat-count {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .seat-total {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .last-updated-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      margin-bottom: 16px;
+    }
+
+    /* Text Inputs */
+    .text-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      background-color: #ffffff;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary-blue);
+    }
+
+    .text-input[readonly] {
+      background-color: #f8f9fa;
+      color: #495057;
+    }
+
+    /* Banners */
+    .success-banner {
+      background-color: var(--success-bg);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .success-icon {
+      width: 50px;
+      height: 50px;
+      background-color: var(--success-text);
+      color: #ffffff;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .success-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--success-text);
+    }
+
+    .error-banner {
+      display: none;
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    /* User Discover Card (W02 / W03 Live Sync Preview) */
+    .discover-card {
+      background: #ffffff;
+      border: 1px solid #e6e8eb;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .discover-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .discover-price {
+      font-weight: 700;
+      color: var(--primary-blue);
+      font-size: 15px;
+    }
+
+    .discover-address {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .status-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background-color: #f1f3f5;
+      color: #212529;
+    }
+
+    .badge.live {
+      background-color: #e1f3ea;
+      color: #1e4635;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      background-color: var(--bg-card);
+      border-top: 1px solid #eceef0;
+      display: flex;
+      justify-content: space-around;
+      padding: 14px 8px 20px;
+      flex-shrink: 0;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--primary-blue);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-frame">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-logo">WorkSpot</div>
+      <span class="api-badge" id="sync-indicator">Synced</span>
+    </header>
+
+    <!--
+         PAGE 1: M01 Manager Dashboard
+          -->
+    <main id="page-1" class="screen active">
+      <h1>Dashboard</h1>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Listing</div>
+          <div class="stat-value">Approved</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Electricity</div>
+          <div class="stat-value" id="dash-electricity">Stable</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Internet</div>
+          <div class="stat-value" id="dash-internet">Fast</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Open seats</div>
+          <div class="stat-value" id="dash-seats">12/30</div>
+        </div>
+      </div>
+
+      <div class="hub-card">
+        <div class="hub-title" id="dash-hub-name">Yaba Tech Hub</div>
+        <div class="hub-meta" id="dash-updated">Status updated 12 min ago</div>
+        <button class="btn btn-primary" onclick="goToPage(2)">Update status</button>
+        <button class="btn btn-outline" onclick="goToPage(4)">Edit details</button>
+      </div>
+    </main>
+
+    <!-- 
+         PAGE 2: M03 Update Status (API Form)
+          -->
+    <main id="page-2" class="screen">
+      <h1>Update status</h1>
+      <div class="error-banner" id="status-error"></div>
+
+      <div class="form-group">
+        <label class="form-label">Electricity</label>
+        <div class="pill-group" id="group-electricity">
+          <button type="button" class="pill selected" onclick="selectSinglePill(this, 'electricity')">Stable</button>
+          <button type="button" class="pill" onclick="selectSinglePill(this, 'electricity')">Generator</button>
+          <button type="button" class="pill" onclick="selectSinglePill(this, 'electricity')">Outage</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Internet</label>
+        <div class="pill-group" id="group-internet">
+          <button type="button" class="pill selected" onclick="selectSinglePill(this, 'internet')">Fast</button>
+          <button type="button" class="pill" onclick="selectSinglePill(this, 'internet')">Slow</button>
+          <button type="button" class="pill" onclick="selectSinglePill(this, 'internet')">Down</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Available seats</label>
+        <div class="stepper-row">
+          <button type="button" class="stepper-btn" onclick="changeSeats(-1)">−</button>
+          <span class="seat-count" id="form-seat-count">12</span>
+          <button type="button" class="stepper-btn" onclick="changeSeats(1)">+</button>
+          <span class="seat-total">of 30</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Noise level</label>
+        <div class="pill-group" id="group-noise">
+          <button type="button" class="pill selected" onclick="selectSinglePill(this, 'noise')">Quiet</button>
+          <button type="button" class="pill" onclick="selectSinglePill(this, 'noise')">Moderate</button>
+          <button type="button" class="pill" onclick="selectSinglePill(this, 'noise')">Lively</button>
+        </div>
+      </div>
+
+      <div class="last-updated-note" id="form-updated-note">Last updated 12 min ago</div>
+
+      <button class="btn btn-primary" id="btn-save-status" onclick="saveStatusToAPI()">Save status</button>
+    </main>
+
+    <!--
+         PAGE 3: M03 Status Updated (Confirmation)
+          -->
+    <main id="page-3" class="screen">
+      <h1>Update status</h1>
+
+      <div class="success-banner">
+        <div class="success-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div class="success-title">Status Updated</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Electricity</label>
+        <div class="pill-group" id="confirm-electricity">
+          <span class="pill readonly selected">Stable</span>
+          <span class="pill readonly">Generator</span>
+          <span class="pill readonly">Outage</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Internet</label>
+        <div class="pill-group" id="confirm-internet">
+          <span class="pill readonly selected">Fast</span>
+          <span class="pill readonly">Slow</span>
+          <span class="pill readonly">Down</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Available seats</label>
+        <div>
+          <span class="seat-count" id="confirm-seat-count">12</span>
+          <span class="seat-total"> of 30</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Noise level</label>
+        <div class="pill-group" id="confirm-noise">
+          <span class="pill readonly selected">Quiet</span>
+          <span class="pill readonly">Moderate</span>
+          <span class="pill readonly">Lively</span>
+        </div>
+      </div>
+
+      <div class="last-updated-note">Saved to database just now</div>
+
+      <button class="btn btn-primary" onclick="goToPage(1)">Back to Home</button>
+      <button class="btn btn-outline" onclick="goToPage(6)">Preview User Discover View</button>
+    </main>
+
+    <!-- 
+         PAGE 4: M02 Manage Workspace (API Form)
+          -->
+    <main id="page-4" class="screen">
+      <h1>Manage workspace</h1>
+      <div class="error-banner" id="details-error"></div>
+
+      <div class="form-group">
+        <label class="form-label" for="input-name">Name</label>
+        <input type="text" id="input-name" class="text-input" value="Yaba Tech Hub" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="input-location">Location</label>
+        <input type="text" id="input-location" class="text-input" value="12 Herbert Macaulay Way" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="input-price">Price per day (₦)</label>
+        <input type="text" id="input-price" class="text-input" value="4,500" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Facilities</label>
+        <div class="pill-group" id="form-facilities">
+          <button type="button" class="pill selected" onclick="toggleFacility(this)">Air con</button>
+          <button type="button" class="pill selected" onclick="toggleFacility(this)">Backup power</button>
+          <button type="button" class="pill" onclick="toggleFacility(this)">Parking</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btn-save-changes" onclick="saveDetailsToAPI()">Save changes</button>
+    </main>
+
+    <!--
+         PAGE 5: M02 Changes Saved (Confirmation)
+          -->
+    <main id="page-5" class="screen">
+      <h1>Manage workspace</h1>
+
+      <div class="success-banner">
+        <div class="success-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div class="success-title">Changes Saved</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Name</label>
+        <input type="text" id="confirm-name" class="text-input" value="Yaba Tech Hub" readonly />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Location</label>
+        <input type="text" id="confirm-location" class="text-input" value="12 Herbert Macaulay Way" readonly />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Price per day (₦)</label>
+        <input type="text" id="confirm-price" class="text-input" value="4,500" readonly />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Facilities</label>
+        <div class="pill-group" id="confirm-facilities">
+          <span class="pill readonly selected">Air con</span>
+          <span class="pill readonly selected">Backup power</span>
+          <span class="pill readonly">Parking</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="goToPage(1)">Back to Home</button>
+    </main>
+
+    <!-- 
+         PAGE 6: User Discover Workspaces (Live API Read View)
+         -->
+    <main id="page-6" class="screen">
+      <h1>Discover workspaces</h1>
+      <p class="hub-meta" style="margin-bottom: 14px;">
+        Live data fetched from API — reflects Manager updates immediately:
+      </p>
+
+      <div class="discover-card">
+        <div class="discover-header">
+          <div class="hub-title" id="discover-name">Yaba Tech Hub</div>
+          <div class="discover-price" id="discover-price">₦4,500/day</div>
+        </div>
+        <div class="discover-address" id="discover-location">12 Herbert Macaulay Way</div>
+
+        <div class="status-badges">
+          <span class="badge live" id="discover-electricity">⚡ Stable</span>
+          <span class="badge live" id="discover-internet">📶 Fast</span>
+          <span class="badge live" id="discover-seats">💺 12/30 open</span>
+          <span class="badge" id="discover-noise">🔇 Quiet</span>
+        </div>
+
+        <div class="form-label" style="font-size: 12px; margin-bottom: 6px;">Facilities</div>
+        <div class="status-badges" id="discover-facilities">
+          <span class="badge">Air con</span>
+          <span class="badge">Backup power</span>
+        </div>
+
+        <div class="last-updated-note" id="discover-updated" style="margin-bottom: 0;">
+          Updated 12 min ago
+        </div>
+      </div>
+
+      <button class="btn btn-outline" onclick="loadWorkspaceFromAPI()">Refresh Live Data (GET API)</button>
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" id="nav-home" onclick="goToPage(1)">Home</button>
+      <button class="nav-item" id="nav-workspace" onclick="goToPage(4)">Workspace</button>
+      <button class="nav-item" id="nav-status" onclick="goToPage(2)">Status</button>
+      <button class="nav-item" id="nav-discover" onclick="goToPage(6)">Discover</button>
+    </nav>
+  </div>
+
+  <script>
+    // 1. BACKEND API CONFIGURATION
+    // Replace these two constants with your real backend API URL & Workspace ID
+    
+    const API_BASE_URL = "https://your-backend-api.com/api";
+    const WORKSPACE_ID = "yaba-tech-hub-01";
+    const USE_REAL_API = false; // Set to `true` once your backend endpoint is live
+
+    // Default initial state
+    let workspaceData = {
+      id: WORKSPACE_ID,
+      name: "Yaba Tech Hub",
+      location: "12 Herbert Macaulay Way",
+      price_per_day: "4,500",
+      facilities: ["Air con", "Backup power"],
+      electricity: "Stable",
+      internet: "Fast",
+      available_seats: 12,
+      total_seats: 30,
+      noise_level: "Quiet",
+      updated_at: "12 min ago"
+    };
+
+    // 2. API SERVICE LAYER (GET & PATCH)
+    // 
+    async function apiGetWorkspace() {
+      if (USE_REAL_API) {
+        const res = await fetch(`${API_BASE_URL}/workspaces/${WORKSPACE_ID}`, {
+          method: "GET",
+          headers: { "Content-Type": "application/json" }
+        });
+        if (!res.ok) throw new Error(`Failed to fetch workspace (${res.status})`);
+        return await res.json();
+      } else {
+        // Simulated database persistence via localStorage for immediate testing
+        const saved = localStorage.getItem(`workspot_${WORKSPACE_ID}`);
+        return saved ? JSON.parse(saved) : workspaceData;
+      }
+    }
+
+    async function apiPatchWorkspace(payload) {
+      if (USE_REAL_API) {
+        const res = await fetch(`${API_BASE_URL}/workspaces/${WORKSPACE_ID}`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json"
+            // Add Authorization header if your manager routes require a token:
+            // "Authorization": `Bearer ${localStorage.getItem("token")}`
+          },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`API Error (${res.status}): Could not save changes`);
+        return await res.json();
+      } else {
+        // Simulate network delay & save to localStorage
+        await new Promise(resolve => setTimeout(resolve, 400));
+        const updated = { ...workspaceData, ...payload, updated_at: "just now" };
+        localStorage.setItem(`workspot_${WORKSPACE_ID}`, JSON.stringify(updated));
+        return updated;
+      }
+    }
+
+    // 3. LOAD DATA & SYNC ALL SCREENS (Dashboard, Forms, & Discover Page)
+    // 
+    async function loadWorkspaceFromAPI() {
+      const badge = document.getElementById("sync-indicator");
+      badge.textContent = "Syncing...";
+
+      try {
+        workspaceData = await apiGetWorkspace();
+        renderAllViews();
+        badge.textContent = "Synced";
+      } catch (err) {
+        console.error(err);
+        badge.textContent = "Offline";
+      }
+    }
+
+    function renderAllViews() {
+      const d = workspaceData;
+
+      // Sync Page 1: Manager Dashboard
+      document.getElementById("dash-electricity").textContent = d.electricity;
+      document.getElementById("dash-internet").textContent = d.internet;
+      document.getElementById("dash-seats").textContent = `${d.available_seats}/${d.total_seats}`;
+      document.getElementById("dash-hub-name").textContent = d.name;
+      document.getElementById("dash-updated").textContent = `Status updated ${d.updated_at}`;
+
+      // Sync Page 2 & 3: Update Status Form & Confirmation
+      syncPills("group-electricity", d.electricity);
+      syncPills("group-internet", d.internet);
+      syncPills("group-noise", d.noise_level);
+      document.getElementById("form-seat-count").textContent = d.available_seats;
+      document.getElementById("form-updated-note").textContent = `Last updated ${d.updated_at}`;
+
+      syncPills("confirm-electricity", d.electricity);
+      syncPills("confirm-internet", d.internet);
+      syncPills("confirm-noise", d.noise_level);
+      document.getElementById("confirm-seat-count").textContent = d.available_seats;
+
+      // Sync Page 4 & 5: Manage Workspace Form & Confirmation
+      document.getElementById("input-name").value = d.name;
+      document.getElementById("input-location").value = d.location;
+      document.getElementById("input-price").value = d.price_per_day;
+      syncPills("form-facilities", d.facilities);
+
+      document.getElementById("confirm-name").value = d.name;
+      document.getElementById("confirm-location").value = d.location;
+      document.getElementById("confirm-price").value = d.price_per_day;
+      syncPills("confirm-facilities", d.facilities);
+
+      // Sync Page 6: User Discover Workspaces Page
+      document.getElementById("discover-name").textContent = d.name;
+      document.getElementById("discover-price").textContent = `₦${d.price_per_day}/day`;
+      document.getElementById("discover-location").textContent = d.location;
+      document.getElementById("discover-electricity").textContent = `⚡ ${d.electricity}`;
+      document.getElementById("discover-internet").textContent = `📶 ${d.internet}`;
+      document.getElementById("discover-seats").textContent = `💺 ${d.available_seats}/${d.total_seats} open`;
+      document.getElementById("discover-noise").textContent = `🔇 ${d.noise_level}`;
+      document.getElementById("discover-updated").textContent = `Updated ${d.updated_at}`;
+
+      const facContainer = document.getElementById("discover-facilities");
+      facContainer.innerHTML = d.facilities.length
+        ? d.facilities.map(f => `<span class="badge">${f}</span>`).join("")
+        : `<span class="badge">None listed</span>`;
+    }
+
+    
+    // 4. SAVE HANDLERS (Sends Data to Backend API on Button Click)
+    // 
+    async function saveStatusToAPI() {
+      const btn = document.getElementById("btn-save-status");
+      const errorBox = document.getElementById("status-error");
+      errorBox.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "Saving to database...";
+
+      const payload = {
+        electricity: workspaceData.electricity,
+        internet: workspaceData.internet,
+        available_seats: workspaceData.available_seats,
+        noise_level: workspaceData.noise_level
+      };
+
+      try {
+        workspaceData = await apiPatchWorkspace(payload);
+        renderAllViews();
+        goToPage(3); // Navigate to "Status Updated" screen
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save status";
+      }
+    }
+
+    async function saveDetailsToAPI() {
+      const btn = document.getElementById("btn-save-changes");
+      const errorBox = document.getElementById("details-error");
+      errorBox.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "Saving changes...";
+
+      const payload = {
+        name: document.getElementById("input-name").value.trim() || "Yaba Tech Hub",
+        location: document.getElementById("input-location").value.trim(),
+        price_per_day: document.getElementById("input-price").value.trim(),
+        facilities: workspaceData.facilities
+      };
+
+      try {
+        workspaceData = await apiPatchWorkspace(payload);
+        renderAllViews();
+        goToPage(5); // Navigate to "Changes Saved" screen
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save changes";
+      }
+    }
+
+    // 5. UI INTERACTION HELPERS
+    // 
+    function goToPage(pageNumber) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(`page-${pageNumber}`).classList.add("active");
+
+      document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
+      if (pageNumber === 1) document.getElementById("nav-home").classList.add("active");
+      if (pageNumber === 2 || pageNumber === 3) document.getElementById("nav-status").classList.add("active");
+      if (pageNumber === 4 || pageNumber === 5) document.getElementById("nav-workspace").classList.add("active");
+      if (pageNumber === 6) {
+        document.getElementById("nav-discover").classList.add("active");
+        loadWorkspaceFromAPI(); // Fetch fresh data whenever user opens Discover
+      }
+    }
+
+    function selectSinglePill(btn, field) {
+      btn.parentElement.querySelectorAll(".pill").forEach(p => p.classList.remove("selected"));
+      btn.classList.add("selected");
+      const val = btn.textContent.trim();
+      if (field === "electricity") workspaceData.electricity = val;
+      if (field === "internet") workspaceData.internet = val;
+      if (field === "noise") workspaceData.noise_level = val;
+    }
+
+    function toggleFacility(btn) {
+      btn.classList.toggle("selected");
+      const name = btn.textContent.trim();
+      if (btn.classList.contains("selected")) {
+        if (!workspaceData.facilities.includes(name)) workspaceData.facilities.push(name);
+      } else {
+        workspaceData.facilities = workspaceData.facilities.filter(f => f !== name);
+      }
+    }
+
+    function changeSeats(delta) {
+      const next = workspaceData.available_seats + delta;
+      if (next >= 0 && next <= workspaceData.total_seats) {
+        workspaceData.available_seats = next;
+        document.getElementById("form-seat-count").textContent = next;
+      }
+    }
+
+    function syncPills(containerId, selectedValues) {
+      const list = Array.isArray(selectedValues) ? selectedValues : [selectedValues];
+      document.querySelectorAll(`#${containerId} .pill`).forEach(pill => {
+        pill.classList.toggle("selected", list.includes(pill.textContent.trim()));
+      });
+    }
+
+    // Initial load when app opens
+    window.addEventListener("DOMContentLoaded", loadWorkspaceFromAPI);
+  </script>
+</body>
+</html>

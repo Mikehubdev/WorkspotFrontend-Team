@@ -1,0 +1,390 @@
+:root {
+      --primary-blue: #0056b8;
+      --primary-blue-hover: #004494;
+      --bg-page: #eef1f5;
+      --bg-app: #f8f9fa;
+      --bg-card: #ffffff;
+      --text-main: #1a1d20;
+      --text-muted: #6c757d;
+      --border-light: #dee2e6;
+      --success-bg: #e1f3ea;
+      --success-text: #1e4635;
+      --error-bg: #fde8e8;
+      --error-text: #9b1c1c;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-family);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      color: var(--text-main);
+    }
+
+    /* Mobile Frame Container */
+    .phone-frame {
+      width: 100%;
+      max-width: 390px;
+      height: 820px;
+      background-color: var(--bg-app);
+      border-radius: 32px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border: 1px solid #d1d5db;
+    }
+
+    /* Top Brand Bar */
+    .top-bar {
+      background-color: var(--bg-card);
+      padding: 16px 20px;
+      border-bottom: 1px solid #eceef0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      color: var(--primary-blue);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .api-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #eef5ff;
+      color: var(--primary-blue);
+    }
+
+    /* Main Scrollable Screen Area */
+    .screen {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 20px;
+      flex-direction: column;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: -0.4px;
+    }
+
+    /* Dashboard Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background-color: var(--bg-card);
+      border: 1px solid #e6e8eb;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Hub Action Card */
+    .hub-card {
+      background-color: var(--bg-card);
+      border: 1px solid #e6e8eb;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .hub-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hub-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      border: none;
+      display: block;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-blue-hover);
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--primary-blue);
+      border: 1px solid var(--primary-blue);
+      margin-top: 12px;
+    }
+
+    .btn-outline:hover {
+      background-color: #f0f6ff;
+    }
+
+    /* Form Controls & Pills */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 9px;
+      color: var(--text-main);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border-light);
+      background-color: #ffffff;
+      color: #495057;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill.selected {
+      background-color: var(--primary-blue);
+      color: #ffffff;
+      border-color: var(--primary-blue);
+    }
+
+    .pill.readonly {
+      cursor: default;
+    }
+
+    /* Seat Stepper */
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stepper-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--primary-blue);
+      background-color: #ffffff;
+      color: var(--primary-blue);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .seat-count {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .seat-total {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .last-updated-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      margin-bottom: 16px;
+    }
+
+    /* Text Inputs */
+    .text-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      background-color: #ffffff;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary-blue);
+    }
+
+    .text-input[readonly] {
+      background-color: #f8f9fa;
+      color: #495057;
+    }
+
+    /* Banners */
+    .success-banner {
+      background-color: var(--success-bg);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .success-icon {
+      width: 50px;
+      height: 50px;
+      background-color: var(--success-text);
+      color: #ffffff;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .success-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--success-text);
+    }
+
+    .error-banner {
+      display: none;
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    /* User Discover Card (W02 / W03 Live Sync Preview) */
+    .discover-card {
+      background: #ffffff;
+      border: 1px solid #e6e8eb;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .discover-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .discover-price {
+      font-weight: 700;
+      color: var(--primary-blue);
+      font-size: 15px;
+    }
+
+    .discover-address {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .status-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background-color: #f1f3f5;
+      color: #212529;
+    }
+
+    .badge.live {
+      background-color: #e1f3ea;
+      color: #1e4635;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      background-color: var(--bg-card);
+      border-top: 1px solid #eceef0;
+      display: flex;
+      justify-content: space-around;
+      padding: 14px 8px 20px;
+      flex-shrink: 0;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--primary-blue);
+      font-weight: 700;
+    }
