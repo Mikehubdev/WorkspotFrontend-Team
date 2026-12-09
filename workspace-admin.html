@@ -11,7 +11,7 @@
     rel="stylesheet"
   />
   <style>
-    :root {
+     :root {
       --blue-primary: #005dbd;
       --blue-hover: #004996;
       --blue-soft: #eef5fc;
@@ -30,13 +30,12 @@
       --badge-rejected-text: #b83b35;
       --text-primary: #141816;
       --text-secondary: #5c6460;
-    }
+    } 
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
      /*  body {
@@ -290,7 +289,7 @@
     }
 
     /* Bottom Navigation */
-    .bottom-nav {
+   /*  .bottom-nav {
       background-color: var(--bg-surface);
       border-top: 1px solid var(--border-subtle);
       height: 60px;
@@ -324,7 +323,7 @@
     }
 
     /* Toast */
-    .toast {
+    /* .toast {
       position: fixed;
       bottom: 24px;
       left: 50%;
@@ -345,7 +344,7 @@
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
-    }
+    } */ 
   </style>
 </head>
 <body>
@@ -412,25 +411,38 @@
         </div>
 
         <div id="emptyState" class="empty-state">No matching workspaces found.</div>
+
+         <nav class="admin-navigation">
+      <div class="admin-nav">
+            <a href="homeadmin.html">Home</a>
+            <a href="workspace-admin.html">spaces</a>
+            <a href="user-admin.html">users</a>
+      </div>
+    </nav>
       </main>
 
       <!-- Bottom Navigation -->
-      <nav class="bottom-nav" aria-label="Primary admin tabs">
+      <!-- <nav>
         <button type="button" class="nav-btn" data-tab="Home">Home</button>
         <button type="button" class="nav-btn active" data-tab="Spaces">Spaces</button>
         <button type="button" class="nav-btn" data-tab="Users">Users</button>
-      </nav>
-    </div>
+      </nav> -->
+      <!-- <nav class="bottom-nav" aria-label="Primary admin tabs">
+        <button type="button" class="nav-btn" data-tab="Home">Home</button>
+        <button type="button" class="nav-btn active" data-tab="Spaces">Spaces</button>
+        <button type="button" class="nav-btn" data-tab="Users">Users</button>
+      </nav> -->
+  <!--   </div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
+ -->
   <script>
     const searchInput = document.getElementById('workspaceSearch');
     const filterPills = document.querySelectorAll('.filter-pill');
     const workspaceCards = document.querySelectorAll('.workspace-card');
     const reviewButtons = document.querySelectorAll('.review-action-btn');
-    const navButtons = document.querySelectorAll('.nav-btn');
+    /* const navButtons = document.querySelectorAll('.nav-btn'); */
     const emptyState = document.getElementById('emptyState');
     const toast = document.getElementById('toast');
 
@@ -483,13 +495,13 @@
       });
     });
 
-    navButtons.forEach((btn) => {
+    /* navButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         navButtons.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         showToast(`Switched to ${btn.dataset.tab}`);
       });
-    });
+    }); */
   </script>
 </body>
 </html>

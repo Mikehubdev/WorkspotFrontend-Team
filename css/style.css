@@ -1116,8 +1116,15 @@ height: fit-content;
   justify-content: space-around;
   display: flex;
   padding: 20px;
+  
 }
-
+.admin-navigation{
+  position:static;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
 .admin-navigation a{
    text-decoration: none;
     font-size: 10p;
