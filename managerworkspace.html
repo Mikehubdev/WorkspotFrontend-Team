@@ -37,30 +37,37 @@
                     <input type="number" id="price" value="4500">
                 </div>
 
-                <div class="form-group">
-                    <p>Facilities</p>
+                <label class="facilities-head">Facilities</label>
 
-                    <div class="facilities">
+                <div class="facilities">
 
-                        <button>Air con</button>
-                        <button>Backup power</button>
-                        <button>Parking</button>
+                   <label class="facility-option">
+                    <input type="checkbox" name="facilities" value="Air con">
+                    <span>Air con</span>
+                   </label>
 
-                    </div>
+                   <label class="facility-option">
+                    <input type="checkbox" name="facilities" value="Backup power">
+                    <span>Backup power</span>
+                   </label>
+
+                   <label class="facility-option">
+                    <input type="checkbox" name="facilities" value="Parking">
+                    <span>Parking</span>
+                   </label>
                 </div>
-
                 <button type="submit" class="pry-active">Save changes </button>
 
             </form>
 
         </main>
     </div>
-    <nav class="bottom-nav">
+        <nav class="bottom-nav">
             <a href="managerhome.html">Home</a>
             <a href="managerworkspace.html" class="nav-active">Workspace</a>
-            <a href="#">Spaces</a>
-            <a href="#">Listing</a>
-    </nav>
+            <a href="managerstatus.html">Status</a>
+            <a href="managerlisting.html">Listing</a>
+        </nav>
 
 </body>
 </html>
