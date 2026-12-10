@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkSpot - Manager Update Status</title>
+    <link rel="stylesheet" href="stylelab.css">
+</head>
+
+<body class="manager-page">
+
+    <div>
+        <header>
+            <p class="header">WorkSpot</p>
+        </header>
+        <main class="page-content">
+
+            <h3>Update Status</h3>
+            <form>
+             <fieldset class="status-group">
+                    <legend>Electricity</legend>
+
+                    <div class="choice-list">
+                        <label class="choice active">
+                            <input type="radio" name="electricity" value="stable" checked>
+                            Stable
+                        </label>
+
+                        <label class="choice">
+                            <input type="radio" name="electricity" value="generator">
+                            Generator
+                        </label>
+
+                        <label class="choice">
+                            <input type="radio" name="electricity" value="outage">
+                            Outage
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Internet -->
+                <fieldset class="status-group">
+                    <legend>Internet</legend>
+
+                    <div class="choice-list">
+                        <label class="choice active">
+                            <input type="radio" name="internet" value="fast" checked>
+                            Fast
+                        </label>
+
+                        <label class="choice">
+                            <input type="radio" name="internet" value="slow">
+                            Slow
+                        </label>
+
+                        <label class="choice">
+                            <input type="radio" name="internet" value="down">
+                            Down
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Available Seats -->
+                <fieldset class="status-group">
+                    <legend>Available seats</legend>
+
+                    <div class="seat-control">
+                        <button type="button" id="decrease">−</button>
+
+                        <strong id="seat-count">12</strong>
+
+                        <button type="button" id="increase">+</button>
+
+                        <span>of 30</span>
+                    </div>
+                </fieldset>
+
+                <!-- Noise Level -->
+                <fieldset class="status-group">
+                    <legend>Noise level</legend>
+
+                    <div class="choice-list">
+                        <label class="choice active">
+                            <input type="radio" name="noise" value="quiet" checked>
+                            Quiet
+                        </label>
+
+                        <label class="choice">
+                            <input type="radio" name="noise" value="moderate">
+                            Moderate
+                        </label>
+
+                        <label class="choice">
+                            <input type="radio" name="noise" value="lively">
+                            Lively
+                        </label>
+                    </div>
+                </fieldset>
+
+                <p class="updated-text">
+                    Last updated 12 min ago
+                </p>
+
+                <button type="submit" class="pry-active">Save changes </button>
+
+            </form>
+
+
+        </main>
+    </div>
+
+    <nav class="bottom-nav">
+            <a href="managerhome.html">Home</a>
+            <a href="managerworkspace.html">Workspace</a>
+            <a href="managerstatus.html">Status</a>
+            <a href="#">Listing</a>
+    </nav>
+
+</body>
+</html>
