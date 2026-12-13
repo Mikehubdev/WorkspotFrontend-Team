@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkSpot — Listing Status</title>
+   <link rel="stylesheet" href="css/style.css">
+</head>
+  
+<body class="list-body">
+
+  <div class="mobile-screen">
+    <div>
+      <!-- Top Header -->
+      <header class="top-bar">
+        <a href="#" class="brand-logo">WorkSpot</a>
+      </header>
+
+      <!-- Main Screen Body -->
+      <main class="main-content">
+        <h1 class="page-title">Listing status</h1>
+
+        <!-- Rejected Listing Card -->
+        <section class="card" id="listing-card">
+          <div class="card-header">
+            <span class="workspace-name">Yaba Tech Hub</span>
+            <span class="badge badge-rejected" id="status-badge">Rejected</span>
+          </div>
+
+          <div class="feedback-box" id="feedback-box">
+            <h2 class="feedback-title">Reason from reviewer</h2>
+            <p class="feedback-text">
+              Add at least three clear photos of the seating area and confirm the address.
+            </p>
+          </div>
+
+          <button type="button" class="btn-primary" id="resubmit-btn">
+            Edit and resubmit
+          </button>
+        </section>
+
+        <!-- Pending State Reference Card -->
+        <section class="card pending-card">
+          <span class="pending-text">If pending, your listing awaits review.</span>
+          <span class="badge badge-pending">Pending</span>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="tab-bar" aria-label="Bottom Navigation">
+      <button type="button" class="tab-item" data-tab="Home">Home</button>
+      <button type="button" class="tab-item" data-tab="Workspace">Workspace</button>
+      <button type="button" class="tab-item" data-tab="Status">Status</button>
+      <button type="button" class="tab-item active" data-tab="Listing">Listing</button>
+    </nav>
+  </div>
+
+  <!-- <script>
+    // Handle "Edit and resubmit" button click
+    const resubmitBtn = document.getElementById("resubmit-btn");
+    const statusBadge = document.getElementById("status-badge");
+    const feedbackBox = document.getElementById("feedback-box");
+
+    resubmitBtn.addEventListener("click", () => {
+      // Simulate submitting edits and switching status to Pending
+      statusBadge.textContent = "Pending";
+      statusBadge.classList.remove("badge-rejected");
+      statusBadge.classList.add("badge-pending");
+
+      feedbackBox.style.display = "none";
+      resubmitBtn.textContent = "Awaiting review...";
+      resubmitBtn.disabled = true;
+      resubmitBtn.style.opacity = "0.7";
+      resubmitBtn.style.cursor = "default";
+    });
+
+    // Handle Bottom Tab Bar navigation active states
+    const tabItems = document.querySelectorAll(".tab-item");
+
+    tabItems.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabItems.forEach((item) => item.classList.remove("active"));
+        tab.classList.add("active");
+      });
+    });
+  </script> -->
+
+
+<script src="config.js"></script>
+<script src="workspot-api.js" defer></script>
+</body>
+</html>

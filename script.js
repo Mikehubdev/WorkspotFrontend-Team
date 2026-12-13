@@ -1,0 +1,1 @@
+// WorkSpot public-site interactions are handled by workspot-api.js.\n// This file remains for compatibility with original page references.\n
