@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkSpot — Location Off State</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>   
+<body class="locationoff-body">
+  <main class="mobile-screen">
+    <!-- Top Search Bar -->
+    <header class="search-header">
+      <div class="search-input-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search workspaces or areas"
+          aria-label="Search workspaces or areas"/>
+      </div>
+      <button type="button" id="cancelBtn" class="cancel-btn">Cancel</button>
+    </header>
+
+    <section class="location-card" id="locationCard" role="alert">
+      <div class="status-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"></path>
+          <circle cx="12" cy="11" r="2"></circle>
+        </svg>
+        <span>Location is off</span>
+      </div>
+
+      <h1 class="card-title">We can’t find workspaces near you</h1>
+      <p class="card-subtitle">
+        Turn on location in your phone settings, or search by area instead.
+      </p>
+
+      <div class="card-actions">
+        <button type="button" id="openSettingsBtn" class="btn btn-outline">
+          Open Settings
+        </button>
+        <button type="button" id="searchByAreaBtn" class="btn btn-primary">
+          Search by area
+        </button>
+      </div>
+    </section>
+
+    <section class="area-list" id="areaList">
+      <span class="area-list-label">Popular Areas</span>
+      <div class="area-item" data-area="Yaba"><span>Yaba</span><span>14 spaces</span></div>
+      <div class="area-item" data-area="Victoria Island"><span>Victoria Island</span><span>28 spaces</span></div>
+      <div class="area-item" data-area="Ikeja GRA"><span>Ikeja GRA</span><span>19 spaces</span></div>
+      <div class="area-item" data-area="Lekki Phase 1"><span>Lekki Phase 1</span><span>22 spaces</span></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- <script>
+    const searchInput = document.getElementById("searchInput");
+    const cancelBtn = document.getElementById("cancelBtn");
+    const openSettingsBtn = document.getElementById("openSettingsBtn");
+    const searchByAreaBtn = document.getElementById("searchByAreaBtn");
+    const locationCard = document.getElementById("locationCard");
+    const areaList = document.getElementById("areaList");
+    const toast = document.getElementById("toast");
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    searchByAreaBtn.addEventListener("click", () => {
+      searchInput.focus();
+      areaList.classList.add("visible");
+    });
+
+    // Show area list while typing, restore location card if cleared
+    searchInput.addEventListener("input", (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      if (query.length > 0) {
+        locationCard.classList.add("hidden");
+        areaList.classList.add("visible");
+      } else {
+        locationCard.classList.remove("hidden");
+        areaList.classList.remove("visible");
+      }
+
+      document.querySelectorAll(".area-item").forEach((item) => {
+        const areaName = item.dataset.area.toLowerCase();
+        item.style.display = areaName.includes(query) ? "flex" : "none";
+      });
+    });
+
+    // Select an area from the quick list
+    document.querySelectorAll(".area-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        searchInput.value = item.dataset.area;
+        showToast(`Searching workspaces in ${item.dataset.area}...`);
+      });
+    });
+
+    // Request browser geolocation or simulate opening device settings
+    openSettingsBtn.addEventListener("click", () => {
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          () => {
+            showToast("Location enabled! Finding nearby workspaces...");
+            locationCard.classList.add("hidden");
+          },
+          () => {
+            showToast("Please enable Location Services in your device settings.");
+          }
+        );
+      } else {
+        showToast("Opening device location settings...");
+      }
+    });
+
+    // Reset state on Cancel
+    cancelBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.blur();
+      locationCard.classList.remove("hidden");
+      areaList.classList.remove("visible");
+      document.querySelectorAll(".area-item").forEach((item) => {
+        item.style.display = "flex";
+      });
+    });
+  </script> -->
+
+<script src="config.js"></script>
+<script src="workspot-api.js" defer></script>
+</body>
+</html>
